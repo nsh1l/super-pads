@@ -64,20 +64,20 @@ sudo rm -rf System\ Volume\ Information/
 Install the dependencies and run the build for your platform. On macOS this produces a separate `.dmg` for each architecture:
 
 ```sh
-npm install
+bun install
 
 # macOS — builds both Apple Silicon (arm64) and Intel (x64) dmgs
-npm run build
+bun run build
 #  -> dist/Super Pads-mac-arm64.dmg   (Apple Silicon)
 #  -> dist/Super Pads-mac-x64.dmg     (Intel)
 
 # Build a single macOS architecture
-npm run package-mac-arm   # Apple Silicon only
-npm run package-mac-x64   # Intel only
+bun run package-mac-arm   # Apple Silicon only
+bun run package-mac-x64   # Intel only
 
 # Other platforms
-npm run package-win
-npm run package-linux
+bun run package-win
+bun run package-linux
 ```
 
 The bundled FFmpeg ([`ffmpeg-static-electron`](https://www.npmjs.com/package/ffmpeg-static-electron)) ships native binaries for both `arm64` and `x64`, and the correct one is selected automatically at runtime, so each build runs natively with no Rosetta.
