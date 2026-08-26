@@ -13,9 +13,9 @@ Download only from the [v1.3.0 GitHub release](https://github.com/nsh1l/super-pa
 
 | Platform | Asset | Notes |
 | --- | --- | --- |
-| Windows x64 | [`Super Pads-win.exe`](https://github.com/nsh1l/super-pads/releases/download/v1.3.0/Super%20Pads-win.exe) | Portable executable; no installer required. |
-| Linux x64 | [`Super Pads-linux.AppImage`](https://github.com/nsh1l/super-pads/releases/download/v1.3.0/Super%20Pads-linux.AppImage) | AppImage distribution. |
-| Linux x64 | [`Super Pads-linux.tar.bz2`](https://github.com/nsh1l/super-pads/releases/download/v1.3.0/Super%20Pads-linux.tar.bz2) | Extract and run `super-pads`. |
+| Windows x64 | [`Super.Pads-win.exe`](https://github.com/nsh1l/super-pads/releases/download/v1.3.0/Super.Pads-win.exe) | Portable executable; no installer required. |
+| Linux x64 | [`Super.Pads-linux.AppImage`](https://github.com/nsh1l/super-pads/releases/download/v1.3.0/Super.Pads-linux.AppImage) | AppImage distribution. |
+| Linux x64 | [`Super.Pads-linux.tar.bz2`](https://github.com/nsh1l/super-pads/releases/download/v1.3.0/Super.Pads-linux.tar.bz2) | Extract and run `super-pads`. |
 
 macOS is intentionally not included in v1.3.0. Build from source on macOS if you need it; producing a distributable macOS DMG still requires native macOS validation, signing, and notarization.
 
