@@ -99,6 +99,6 @@ xvfb-run -a node build/scripts/check-packaged-runtime.js dist/linux-unpacked/sup
 - Roland WAV metadata support: [uttori-audio-wave](https://github.com/uttori/uttori-audio-wave)
 - SP-404SX format research: [Paul Battley](https://gist.github.com/threedaymonk/701ca30e5d363caa288986ad972ab3e0)
 
-## Issues and license
+## License
 
-Report issues in [this fork's issue tracker](https://github.com/nsh1l/super-pads/issues). Super Pads is released under the [MIT License](LICENSE.md).
+Super Pads is released under the [MIT License](LICENSE.md).
