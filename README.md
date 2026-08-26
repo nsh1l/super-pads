@@ -1,151 +1,104 @@
-# Super Pads / スーパーパッド
+# Super Pads
 
-Super Pads helps manage samples on a SP-404SX.
+> A desktop editor for Roland SP-404SX SD-card sample banks.
 
-![Super Pads](https://raw.githubusercontent.com/MatthewCallis/super-pads/master/example.png)
+[![Release](https://img.shields.io/github/v/release/nsh1l/super-pads?display_name=tag)](https://github.com/nsh1l/super-pads/releases/latest)
+[![License](https://img.shields.io/github/license/nsh1l/super-pads)](LICENSE.md)
 
-## Latest Version: v1.2.1 (2021-07-31) - macOS Builds added 2026-06-27
+Super Pads reads an SP-404SX card, lets you inspect and edit pads, and writes the compatible audio files and `PAD_INFO.BIN` metadata back to the card. It is a maintained fork of the original project by [Matthew Callis](https://github.com/MatthewCallis/super-pads).
 
-- Update to Electron 13 and rebuild.
-- Fix issues with overwriting samples made on device, this requires reading from the card every time unfortunately.
-- Added Waveform Preview, not great but will be better in the future
-- Added Audio preview of pads with Play ▶️ & Pause ⏸ buttons
+## Download v1.3.0
 
-This is the last version with this UI. The next version will have all the pad banks available at once. Check the [releases page](https://github.com/MatthewCallis/super-pads/releases) for the latest version.
+Download only from the [v1.3.0 GitHub release](https://github.com/nsh1l/super-pads/releases/tag/v1.3.0):
 
-## How to Use
+| Platform | Asset | Notes |
+| --- | --- | --- |
+| Windows x64 | [`Super Pads-win.exe`](https://github.com/nsh1l/super-pads/releases/download/v1.3.0/Super%20Pads-win.exe) | Portable executable; no installer required. |
+| Linux x64 | [`Super Pads-linux.AppImage`](https://github.com/nsh1l/super-pads/releases/download/v1.3.0/Super%20Pads-linux.AppImage) | AppImage distribution. |
+| Linux x64 | [`Super Pads-linux.tar.bz2`](https://github.com/nsh1l/super-pads/releases/download/v1.3.0/Super%20Pads-linux.tar.bz2) | Extract and run `super-pads`. |
 
-1. Open the app
-1. Select your SD Card root directory by clicking `Pick Folder`
-1. Select the bank with the drop down and click on the pad you want to edit
-1. Adjust parameters for existing pads, remove pads, or add pads with pick files / drag & drop files to be converted to Wave with [FFmpeg](https://ffmpeg.org/) behind the scenes.
-1. Click `Write SD Card` to save your changed and convert files.
-1. If any error comes up you will see it above the pad matrix, click it to dismiss.
-1. If you think something should be working but it not, please [file an issue](https://github.com/MatthewCallis/super-pads/issues) or [tweet at me](https://twitter.com/superfamicom/status/1343989480160522240).
+macOS is intentionally not included in v1.3.0. Build from source on macOS if you need it; producing a distributable macOS DMG still requires native macOS validation, signing, and notarization.
 
-### Video Tutorials
+## What Super Pads does
 
-Some super kind folks have made videos showing how to use Super Pads:
+- Reads pads A1–J12 from `ROLAND/SP-404SX/SMPL/PAD_INFO.BIN`.
+- Shows pad metadata, waveform previews, and audio preview controls.
+- Imports audio by file picker or drag and drop, and can remove or edit existing pads.
+- Converts imported or in-place audio to 44.1 kHz, 16-bit PCM mono or stereo WAV using FFmpeg.
+- Writes Roland `RLND` metadata and a 120-record `PAD_INFO.BIN` compatible with the SP-404SX format.
 
-- [Super Pads: a New Program for Loading Sounds Onto Your SP-404SX](https://www.youtube.com/watch?v=DIjpT0F07uU)
-- [Short Super Pads Tutorial by lilblizzard97](https://www.tiktok.com/@lilblizzard97/video/6933257457384819973) / [Mirror](https://streamable.com/k0yun0)
+## Before you write to a card
 
-## Tempo Mode
+1. **Back up the entire SD card first.** Keep an untouched copy somewhere safe.
+2. Choose the **card root** that contains the `ROLAND` directory—not the `SMPL` directory itself.
+3. Select a bank and pad, make your changes, then click **Write SD Card** once the changes are ready.
+4. Wait for the operation to finish before ejecting the card.
 
-`Tempo Mode` is another name for the `Time Modify` / `Time Adjust` settings when adjusting the BPM, where turning the knob all the way to the left is Off `oFF`, so the sample will play at its original length.
+Card writes update audio files, pad metadata, and saved app state as separate filesystem operations; they are not one atomic transaction. If writing is interrupted or an error is shown, stop and restore from your backup instead of assuming the card is unchanged.
 
-Turning the knob all the way to the right is Pattern `Ptn` and will set the sample to play at the tempo of the pattern. The BPM can be between `40` and `200`, and `User` will use the custom value.
+## Use
 
-The BPM can only be adjusted to any value from 0.5 to ~1.3 times the original BPM on the machine.
+1. Start Super Pads and click **Pick Folder**.
+2. Select the root of a valid SP-404SX SD card. The application re-reads the physical card contents.
+3. Pick a bank and pad.
+4. Edit metadata, toggle supported pad options, remove a pad, or choose/drop an audio file to import.
+5. Click **Write SD Card**. Conversion failures are shown in the app and prevent later metadata/state writes in that operation.
 
-See page 30 of the manual.
+Super Pads is tested against the SP-404SX file format. It does not claim support for the original SP-404 or SP-404A.
 
-## macOS Tips
+## v1.3.0
 
-To disable and remove the dot files from your SD Cards and free up some space, run these commands in your Terminal of choice where `<FS NAME>` is your SD Card, by default on the name of card that came with the SP-404SX is `SP-404SX`, so you would access it like `/Volumes/SP-404SX/`:
+This release refreshes the desktop application without changing its SP-404SX binary contract:
+
+- TypeScript source compiled to a dedicated runtime build directory.
+- Bun lockfile and reproducible project scripts.
+- Electron 44, current Sass, and direct bundled FFmpeg execution.
+- Packaged Linux runtime and native Windows portable validation of conversion, `RLND` WAV metadata, and `PAD_INFO.BIN` output.
+
+The source migration preserves the legacy Electron architecture. It intentionally retains a Node-capable renderer for compatibility; this is not a hardened preload/context-bridge security model.
+
+## Build from source
+
+Requirements:
+
+- Node.js `>=22.12.0`
+- Bun `1.3.14`
+- Platform-appropriate Electron build dependencies
 
 ```sh
-# Prevent the OS from using DS files on USB drives
-sudo defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
-
-# Disable Spotlifht from index this drive
-sudo mdutil -i off /Volumes/<FS NAME>
-
-# Remove existing cruft
-cd /Volumes/<FS NAME>
-sudo rm -rf .{DS_Store,fseventsd,Spotlight-V*,Trashes}
-
-# If this has been used on a Windows OS, you can remove the `System Volume Information` as well
-sudo rm -rf System\ Volume\ Information/
+bun install --frozen-lockfile
+bun run typecheck
+bun run test
 ```
 
-## Building from Source
-
-Install the dependencies and run the build for your platform. On macOS this produces a separate `.dmg` for each architecture:
+Build packages for the current platform or cross-package where Electron Builder supports it:
 
 ```sh
-bun install
-
-# macOS — builds both Apple Silicon (arm64) and Intel (x64) dmgs
-bun run build
-#  -> dist/Super Pads-mac-arm64.dmg   (Apple Silicon)
-#  -> dist/Super Pads-mac-x64.dmg     (Intel)
-
-# Build a single macOS architecture
-bun run package-mac-arm   # Apple Silicon only
-bun run package-mac-x64   # Intel only
-
-# Other platforms
-bun run package-win
+# Linux
 bun run package-linux
+
+# Windows x64 portable executable
+bun run package-win
+
+# macOS: run on macOS for final DMG/signing/notarization work
+bun run package-mac-arm
+bun run package-mac-x64
 ```
 
-The bundled FFmpeg ([`ffmpeg-static-electron`](https://www.npmjs.com/package/ffmpeg-static-electron)) ships native binaries for both `arm64` and `x64`, and the correct one is selected automatically at runtime, so each build runs natively with no Rosetta.
+The focused worker check verifies FFmpeg conversion, Roland WAV metadata, pad labels, `PAD_INFO.BIN` size, and error preservation. For a Linux packaged-runtime probe:
 
-### macOS build notes
+```sh
+bun run package-linux
+xvfb-run -a node build/scripts/check-packaged-runtime.js dist/linux-unpacked/super-pads
+```
 
-- Code signing is skipped automatically when no Developer ID certificate is available; set up signing/notarization for distribution.
-- The `.dmg` packaging step shells out to `python3` (provided by recent electron-builder). Building on Apple Silicon with an Intel (Rosetta) Node can make that step pick the wrong architecture for `xcrun`; building with a native `arm64` Node avoids it.
+## Credits
 
-## Notes
+- Original application: [Matthew Callis](https://github.com/MatthewCallis/super-pads)
+- `PAD_INFO.BIN` support: [uttori-audio-padinfo](https://github.com/uttori/uttori-audio-padinfo)
+- Roland WAV metadata support: [uttori-audio-wave](https://github.com/uttori/uttori-audio-wave)
+- SP-404SX format research: [Paul Battley](https://gist.github.com/threedaymonk/701ca30e5d363caa288986ad972ab3e0)
 
-Super Pads makes use of two libraries I wrote to play with my own SP-404SX, [uttori-audio-padinfo](https://github.com/uttori/uttori-audio-padinfo) for parsing and writing the `PAD_INFO.BIN` file and [uttori-audio-wave](https://github.com/uttori/uttori-audio-wave) for adding the `RLND` header to the Wave files out of FFmpeg, and an Electron wrapper to make it easier to use.
+## Issues and license
 
-_Note:_ I do not have an OG SP-404 or SP-404A but this could easily support those if someone is willing to help debug issues.
-
-If you would like to suggest something or have found an issue please file a bug or message me on Twitter [@superfamicom](https://twitter.com/superfamicom).
-
-If you would like to support development, listen to my songs, follow me, or playlist my songs 😏
-
-- [Spotify](https://open.spotify.com/artist/0FYTwSXr4Q7Ujml4wW7Y97)
-- [SoundCloud](https://soundcloud.com/superfamicom)
-- [Bandcamp](https://matthewcallis.bandcamp.com/)
-- [Audius](https://audius.co/superfamicom)
-
-## Roadmap
-
-Features I have planned to work on as time permits, roughly in order:
-
-- Investigate alternatives to Electron like [Tauri](https://github.com/tauri-apps/tauri).
-- Copy & Paste between pads to move one pad to another or copy one pad to another.
-- Saved Sets for easier and fast switching of arrangements.
-- Preview Sounds
-- Automatic Updates
-
-## Change Log
-
-## [1.2.0](https://github.com/MatthewCallis/super-pads) - 2020-04-04
-
-- 🧰 Update to Electron 12 and rebuild.
-- 🧰 More fixes for importing some even weirder WAV files.
-
-## [1.1.1](https://github.com/MatthewCallis/super-pads) - 2020-01-02
-
-- 🧰 Forgot to bump the version number in the previous release 🙃
-
-## [1.1.0](https://github.com/MatthewCallis/super-pads) - 2020-01-01
-
-- 🧰 Fix issue with some errant WAV files preventing SD cards from being read.
-
-## [1.0.0](https://github.com/MatthewCallis/super-pads) - 2020-12-28
-
-- 🧰 Released
-
-## Contributors
-
-- [Matthew Callis](https://github.com/MatthewCallis)
-
-## Thanks
-
-- [Paul Battley](https://github.com/threedaymonk) - His [Roland SP-404SX sample file format](https://gist.github.com/threedaymonk/701ca30e5d363caa288986ad972ab3e0) was a huge help.
-- [Colin Espinas](https://codepen.io/Call_in/pen/pMYGbZ) - Weather App Design was the original basis for the app layout and made me think of making the app.
-- [Himalaya Singh](https://codepen.io/himalayasingh/pen/EdVzNL) - The beautiful switches you see in the app.
-- [Envato Tuts+](https://codepen.io/tutsplus/details/WROvdG) -The simple and effective tooltips.
-- [David A.](https://codepen.io/meodai/pen/jVpwbP) - The trippy perin loading screen.
-- [alphardex](https://codepen.io/alphardex) - The rainbow drop area background.
-
-![Super Pads Loading Screen](https://raw.githubusercontent.com/MatthewCallis/super-pads/master/loading.png)
-
-## License
-
-- [MIT](LICENSE)
+Report issues in [this fork's issue tracker](https://github.com/nsh1l/super-pads/issues). Super Pads is released under the [MIT License](LICENSE.md).
