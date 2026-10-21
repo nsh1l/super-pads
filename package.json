@@ -46,17 +46,17 @@
     "package-win": "bun run compile && electron-builder build --win --x64"
   },
   "devDependencies": {
-    "@types/node": "^26.3.0",
-    "electron": "^44.0.0",
+    "@types/node": "^26.6.5",
+    "electron": "^44.9.3",
     "electron-builder": "^26.15.3",
-    "sass": "^1.103.1",
+    "sass": "^1.106.0",
     "typescript": "^7.0.2"
   },
   "dependencies": {
     "@uttori/audio-padinfo": "^1.2.2",
     "@uttori/audio-wave": "^2.1.0",
     "ffmpeg-static-electron": "^2.0.3",
-    "waveform-data": "^4.1.0"
+    "waveform-data": "^4.5.2"
   },
   "build": {
     "appId": "org.superfamicom.super-pads",
