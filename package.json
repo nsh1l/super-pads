@@ -49,7 +49,7 @@
     "@types/node": "^26.6.5",
     "electron": "^44.9.3",
     "electron-builder": "^26.15.3",
-    "sass": "^1.106.0",
+    "sass": "^1.106.1",
     "typescript": "^7.0.2"
   },
   "dependencies": {
